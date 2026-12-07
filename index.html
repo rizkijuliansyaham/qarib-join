@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Gabung Space — Qarib</title>
+  <style>
+    :root {
+      --bg: #f6faf9;
+      --card: #ffffff;
+      --fg: #122124;
+      --muted: #586c70;
+      --accent: #0f766e;
+      --accent-hover: #0d625b;
+      --border: #dde8e6;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c1416;
+        --card: #132024;
+        --fg: #eaf3f2;
+        --muted: #93a7aa;
+        --accent: #2dd4bf;
+        --accent-hover: #22b8a6;
+        --border: #203237;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--accent);
+      background: rgba(15, 118, 110, 0.12);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.35rem;
+      line-height: 1.3;
+    }
+    p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.55;
+    }
+    .space-box {
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      margin-bottom: 20px;
+    }
+    .space-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+      word-break: break-word;
+    }
+    .space-id {
+      margin-top: 4px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-family: monospace;
+      word-break: break-all;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 0;
+      margin-bottom: 10px;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      .btn-primary { color: #0b1817; }
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--fg);
+      border: 1px solid var(--border);
+    }
+    .status {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge">Qarib · Shared Google Drive Space</div>
+    <h1 id="title">Undangan Gabung Space</h1>
+    <p id="subtitle">Membuka aplikasi Qarib... Jika belum terinstal, Anda akan diarahkan ke Google Play Store.</p>
+
+    <div class="space-box">
+      <div class="space-name" id="space-name">Qarib Space</div>
+      <div class="space-id" id="space-id"></div>
+    </div>
+
+    <a id="btn-open" class="btn btn-primary" href="#">Buka di Qarib</a>
+    <a id="btn-store" class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.devq.qarib_family_drive">Download Qarib di Google Play</a>
+    <button id="btn-copy" class="btn btn-secondary" type="button">Salin Kode Space</button>
+
+    <div class="status" id="status"></div>
+  </main>
+
+  <script>
+    (function () {
+      var PKG = 'com.devq.qarib_family_drive';
+      var PLAY_URL = 'https://play.google.com/store/apps/details?id=' + PKG;
+      var params = new URLSearchParams(window.location.search);
+      var id = (params.get('id') || '').trim();
+      var name = (params.get('name') || '').trim();
+      var isEn = navigator.language && !navigator.language.toLowerCase().startsWith('id');
+
+      var titleEl = document.getElementById('title');
+      var subEl = document.getElementById('subtitle');
+      var nameEl = document.getElementById('space-name');
+      var idEl = document.getElementById('space-id');
+      var btnOpen = document.getElementById('btn-open');
+      var btnStore = document.getElementById('btn-store');
+      var btnCopy = document.getElementById('btn-copy');
+      var statusEl = document.getElementById('status');
+
+      if (isEn) {
+        document.documentElement.lang = 'en';
+        document.title = 'Join Space — Qarib';
+        titleEl.textContent = 'Space Invitation';
+        subEl.textContent = 'Opening Qarib... If not installed yet, you will be redirected to Google Play Store.';
+        btnOpen.textContent = 'Open in Qarib';
+        btnStore.textContent = 'Get Qarib on Google Play';
+        btnCopy.textContent = 'Copy Space Code';
+      }
+
+      nameEl.textContent = name || (isEn ? 'Qarib Space' : 'Space Qarib');
+      idEl.textContent = id ? ('ID: ' + id) : '';
+
+      var query = 'id=' + encodeURIComponent(id) + (name ? '&name=' + encodeURIComponent(name) : '');
+      var isAndroid = /android/i.test(navigator.userAgent || '');
+
+      // Android Chrome intent:// otomatis membuka Qarib bila terinstal,
+      // atau langsung redirect ke Google Play Store bila belum terinstal.
+      var androidIntentUrl =
+        'intent://join?' + query +
+        '#Intent;scheme=qarib;package=' + PKG +
+        ';S.browser_fallback_url=' + encodeURIComponent(PLAY_URL) + ';end';
+
+      var openHref = isAndroid ? androidIntentUrl : ('qarib://join?' + query);
+      btnOpen.href = id ? openHref : PLAY_URL;
+      btnStore.href = PLAY_URL;
+
+      btnCopy.addEventListener('click', function () {
+        if (!id) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(id).then(function () {
+            statusEl.textContent = isEn ? 'Space code copied!' : 'Kode Space berhasil disalin!';
+          });
+        }
+      });
+
+      if (!id) {
+        btnCopy.style.display = 'none';
+        return;
+      }
+
+      // Auto-trigger buka app (dan auto fallback ke Play Store di Android)
+      setTimeout(function () {
+        window.location.href = isAndroid ? androidIntentUrl : PLAY_URL;
+      }, 350);
+    })();
+  </script>
+</body>
+</html>
